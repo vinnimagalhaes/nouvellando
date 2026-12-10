@@ -597,7 +597,7 @@ a.fio__foto:hover img{transform:scale(1.04)}
 .filtros__titulo{margin:0;font-family:var(--font-display);font-size:1.25rem;font-weight:var(--weight-semibold);line-height:1.2}
 /* Com/Sem degradê dentro da caixa: controle compacto */
 .filtros .abas-degrade{display:flex;margin:0;padding:3px;gap:3px;background:var(--color-tint);backdrop-filter:none}
-.filtros .abas-degrade button{flex:1;color:var(--color-muted);font-size:var(--text-sm);padding:6px 10px;min-height:36px}
+.filtros .abas-degrade button{flex:1 1 auto;min-width:0;color:var(--color-muted);font-size:13px;padding:6px 4px;min-height:36px}
 .filtros .abas-degrade button[aria-selected="true"]{background:var(--color-surface);color:var(--color-ink);box-shadow:0 1px 3px rgba(60,42,25,.18)}
 .filtros .abas-degrade button:focus-visible{outline-color:var(--color-brand)}
 /* Menu "Cores" */
