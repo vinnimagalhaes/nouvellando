@@ -93,7 +93,7 @@
       },
       {
        "tipo": "button",
-       "texto": "Clique aqui e aprenda a crocheta-lo",
+       "texto": "Clique aqui e aprenda a crochetá-lo",
        "link": "https://hotmart.com/pt-br/marketplace/produtos/videoaula-xale-nika/Q84949056G?sck=HOTMART_SITE&search=676e24e3-949b-495e-afb2-c72984b8040a&hotfeature=33"
       }
      ]
@@ -143,6 +143,7 @@
                  "alt": "Original 584 | 800m+",
                  "w": null,
                  "h": null,
+                 "link": "/original-584-584u/",
                  "legenda": "Original 584 | 800m+"
                 },
                 {
@@ -150,6 +151,7 @@
                  "alt": "Twinkle 403T | 1000m+",
                  "w": null,
                  "h": null,
+                 "link": "/twinkle-403t/",
                  "legenda": "Twinkle 403T | 1000m+"
                 }
                ],
@@ -157,16 +159,6 @@
                 "desktop": 1
                },
                "autoplay": 5000
-              }
-             ]
-            },
-            {
-             "tipo": "grupo",
-             "blocos": [
-              {
-               "tipo": "button",
-               "texto": "Compre pelo WhatsApp",
-               "link": "https://api.whatsapp.com/send?phone=%2B5516988081463&fbclid=IwAR23f8ntf8VNrXOmmZ9Hvcic2N1mTVdTx691c1LtnBwdqvNQlZN7seqZjLE"
               }
              ]
             }

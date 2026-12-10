@@ -294,6 +294,9 @@ def r_carrossel(b, ctx, largura=600, variante=""):
     if not slides:
         return ""
     card = any(s.get("link") for s in slides) and any(s.get("legenda") for s in slides)
+    # Card com novelos diferentes (ex.: os novelos de uma videoaula): cada foto mostra o
+    # próprio preço, em vez de um preço só para o carrossel todo
+    varios = card and len({ctx.mapa.get(interno(s["link"]), interno(s["link"])) for s in slides if s.get("link")}) > 1
     por = b.get("por_tela", {})
     estilo = ""
     if por:
@@ -314,7 +317,16 @@ def r_carrossel(b, ctx, largura=600, variante=""):
             if s.get("link"):
                 leg = f'<a{a_attrs(s["link"], ctx)}>{leg}</a>'
             cap = f"<figcaption>{leg}</figcaption>"
-        itens.append(f'<figure class="carrossel__slide">{fig}{cap}</figure>')
+        if varios and s.get("link"):
+            cap += preco_card(s["link"], ctx)
+        classe_slide = "carrossel__slide"
+        if s.get("indisponivel"):
+            # Novelo que não é mais vendido (ex.: em videoaula): avisa e convida a ver outros fios
+            classe_slide += " carrossel__slide--indisponivel"
+            cap += '<p class="indisponivel">Indisponível no momento</p>'
+            if s.get("convite") and s.get("link"):
+                cap += f'<a class="convite"{a_attrs(s["link"], ctx)}>{esc(s["convite"])} →</a>'
+        itens.append(f'<figure class="{classe_slide}">{fig}{cap}</figure>')
     auto = f' data-autoplay="{b["autoplay"]}"' if b.get("autoplay") and len(slides) > 1 else ""
     classe = junta("carrossel", "carrossel--card" if card else "", f"carrossel--{variante}" if variante else "",
                    "carrossel--multi" if por.get("desktop", 1) > 1 else "", cls_oculto(b))
@@ -324,9 +336,9 @@ def r_carrossel(b, ctx, largura=600, variante=""):
                '<button class="carrossel__seta carrossel__seta--prox" aria-label="Próximo">›</button>')
         # Cards de novelo (no máximo 2 ou 3 fotos): só as setas, sem bolinhas, para todos os
         # cards terem a mesma altura
-        if not card:
+        if not card or varios:
             nav += '<div class="carrossel__pontos"></div>'
-    preco = preco_card(next(s["link"] for s in slides if s.get("link")), ctx) if card else ""
+    preco = preco_card(next(s["link"] for s in slides if s.get("link")), ctx) if card and not varios else ""
     return (f'<div class="{classe}"{estilo}{auto}><div class="carrossel__trilho">{"".join(itens)}</div>{nav}{preco}</div>')
 
 
@@ -442,24 +454,21 @@ def r_grupo(b, ctx):
         tipos = [tipo_degrade(d) if d else "" for d in prods]
         cores = [" ".join(cores_de(d)) if d else "" for d in prods]
         dois_tipos = "com" in tipos and "sem" in tipos
-        # Catálogos grandes: mostra POR_PAGINA cores e um botão "Ver mais cores", contando
-        # separado em cada aba. Todas continuam no HTML (o Google segue os links).
-        conta = Counter(tipos)
-        paginar = cards and max(conta.values()) > 2 * POR_PAGINA   # só em catálogo bem grande (Fio Original)
-        vistos, mais = Counter(), []
-        for t in tipos:
-            vistos[t] += 1
-            mais.append(paginar and conta[t] > 2 * POR_PAGINA and vistos[t] > POR_PAGINA)
+        # Catálogos grandes: mostra POR_PAGINA cores e um botão "Ver mais cores". A página abre
+        # na aba "Todos"; ao trocar de aba o site.js refaz a conta só com os novelos da aba.
+        # Todas continuam no HTML (o Google segue os links).
+        paginar = cards and len(filhos) > 2 * POR_PAGINA   # só em catálogo bem grande (Fio Original)
+        mais = [paginar and i >= POR_PAGINA for i in range(len(filhos))]
         cols = "".join(
             f'<div class="{junta("col", "mais" if mais[i] else "", cls_oculto(f))}"'
             f'{f" data-tipo={chr(34)}{tipos[i]}{chr(34)}" if tipos[i] else ""}'
             f'{f" data-cores={chr(34)}{cores[i]}{chr(34)}" if cores[i] else ""}>'
             f'{r_blocos(f["blocos"], ctx)}</div>'
             for i, f in enumerate(filhos))
-        aba = ' data-aba="com"' if dois_tipos else ""
+        aba = ' data-aba="todos"' if dois_tipos else ""
         grade = f'<div class="{junta(classe, oc)}"{aba}>{cols}</div>'
         if paginar:
-            restam = sum(1 for i, t in enumerate(tipos) if mais[i] and (t == "com" or not dois_tipos))
+            restam = sum(mais)
             grade += (f'<div class="ver-mais"{"" if restam else " hidden"}><button type="button" class="btn btn--ghost" data-ver-mais>'
                       f'Ver mais cores <span data-restam>({restam})</span></button></div>')
         return grade
@@ -1183,11 +1192,11 @@ def filtro_cores(prods):
             f'<p class="filtro-cores__status" data-status-cores aria-live="polite"></p></div>')
 
 
-def resumo_cores(prods):
-    """'483 cores · a partir de R$ 51,00' (preço de 4 cabos)."""
+def resumo_cores(prods, preco=True):
+    """'483 cores · a partir de R$ 51,00' (preço de 4 cabos). Sem preço: só '483 cores'."""
     precos = [d["preco_vitrine"] for d in prods if d["preco_vitrine"] is not None]
     return (f'{len(prods)} {"cor" if len(prods) == 1 else "cores"}'
-            + (f" · a partir de {reais(min(precos))}" if precos else ""))
+            + (f" · a partir de {reais(min(precos))}" if precos and preco else ""))
 
 
 def topo_categoria(p, ctx, primeira):
@@ -1204,16 +1213,19 @@ def topo_categoria(p, ctx, primeira):
     linha = any(m["link"] == p["url"] for m in sub)
     pill, abas = "", ""
     if linha and prods:
-        # Abas sempre no mesmo lugar; sem novelos de um tipo, o botão dele fica desativado
-        inicio = "com" if com else "sem"
+        # Abas sempre no mesmo lugar; sem novelos de um tipo, o botão dele fica desativado.
+        # A página abre em "Todos" (com e sem degradê misturados).
+        inicio = "todos"
         def aba(tipo, texto, lista):
             sel = "true" if tipo == inicio else "false"
             off = "" if lista else f' disabled title="Este fio não tem novelos {texto.lower()}"'
             return f'<button type="button" role="tab" aria-selected="{sel}" data-aba-tipo="{tipo}"{off}>{texto}</button>'
         abas = (f'<div class="abas-degrade" role="tablist" aria-label="Tipo de novelo" data-abas-degrade>'
-                f'{aba("com", "Com degradê", com)}{aba("sem", "Sem degradê", sem)}</div>')
-        pill = (f'<span class="pill" data-pill-tipo="com"{"" if inicio == "com" else " hidden"}>{resumo_cores(com or prods)}</span>'
-                f'<span class="pill" data-pill-tipo="sem"{"" if inicio == "sem" else " hidden"}>{resumo_cores(sem or prods)}</span>')
+                f'{aba("todos", "Todos", prods)}{aba("com", "Com degradê", com)}{aba("sem", "Sem degradê", sem)}</div>')
+        # Em "Todos" só a quantidade de cores; o "a partir de" aparece em Com/Sem degradê
+        pill = (f'<span class="pill" data-pill-tipo="todos">{resumo_cores(prods, preco=False)}</span>'
+                f'<span class="pill" data-pill-tipo="com" hidden>{resumo_cores(com or prods)}</span>'
+                f'<span class="pill" data-pill-tipo="sem" hidden>{resumo_cores(sem or prods)}</span>')
     elif linha:
         pill = '<span class="pill">Cores sob consulta</span>'
     elif com and sem and not pagina_sem:

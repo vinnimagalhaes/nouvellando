@@ -123,7 +123,7 @@
       },
       {
        "tipo": "button",
-       "texto": "Clique aqui e aprenda a crocheta-lo",
+       "texto": "Clique aqui e aprenda a crochetá-lo",
        "link": "https://hotmart.com/pt-br/marketplace/produtos/videoaula-xale-wheel-of-time/I88377815G?sck=HOTMART_SITE&search=9601d248-7491-4d16-b045-48433302c9d9&hotfeature=33"
       }
      ]
@@ -176,6 +176,7 @@
                    "alt": "Original 616 | 1000m+",
                    "w": null,
                    "h": null,
+                   "link": "/original-616-616u/",
                    "legenda": "Original 616 | 1000m+"
                   },
                   {
@@ -183,6 +184,7 @@
                    "alt": "Twinkle 403T | 1000m+",
                    "w": null,
                    "h": null,
+                   "link": "/twinkle-403t/",
                    "legenda": "Twinkle 403T | 1000m+"
                   }
                  ],
@@ -190,16 +192,6 @@
                   "desktop": 1
                  },
                  "autoplay": 5000
-                }
-               ]
-              },
-              {
-               "tipo": "grupo",
-               "blocos": [
-                {
-                 "tipo": "button",
-                 "texto": "Compre pelo WhatsApp",
-                 "link": "https://api.whatsapp.com/send?phone=%2B5516988081463&fbclid=IwAR23f8ntf8VNrXOmmZ9Hvcic2N1mTVdTx691c1LtnBwdqvNQlZN7seqZjLE"
                 }
                ]
               }

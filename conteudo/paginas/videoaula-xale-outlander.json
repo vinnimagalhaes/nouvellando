@@ -81,7 +81,7 @@
       },
       {
        "tipo": "button",
-       "texto": "Clique aqui e aprenda a crocheta-lo",
+       "texto": "Clique aqui e aprenda a crochetá-lo",
        "link": "https://hotmart.com/pt-br/marketplace/produtos/videoaula-xale-outlander/V85897223T?sck=HOTMART_SITE&search=573e80a5-8cd6-4bf6-9c27-4b599ba64655&hotfeature=33"
       }
      ]
@@ -134,6 +134,7 @@
                    "alt": "Original 587 | 200m+",
                    "w": null,
                    "h": null,
+                   "link": "/original-587-2/",
                    "legenda": "Original 587 | 200m+"
                   },
                   {
@@ -141,6 +142,7 @@
                    "alt": "Breezy 499Y | 200m+ (sem degradê)",
                    "w": null,
                    "h": null,
+                   "link": "/breezy-499y/",
                    "legenda": "Breezy 499Y | 200m+ (sem degradê)"
                   },
                   {
@@ -148,6 +150,7 @@
                    "alt": "Original 153L | 200m+ (sem degradê)",
                    "w": null,
                    "h": null,
+                   "link": "/original-153/",
                    "legenda": "Original 153L | 200m+ (sem degradê)"
                   }
                  ],
@@ -155,16 +158,6 @@
                   "desktop": 1
                  },
                  "autoplay": 5000
-                }
-               ]
-              },
-              {
-               "tipo": "grupo",
-               "blocos": [
-                {
-                 "tipo": "button",
-                 "texto": "Compre pelo WhatsApp",
-                 "link": "https://api.whatsapp.com/send?phone=%2B5516988081463&fbclid=IwAR23f8ntf8VNrXOmmZ9Hvcic2N1mTVdTx691c1LtnBwdqvNQlZN7seqZjLE"
                 }
                ]
               }

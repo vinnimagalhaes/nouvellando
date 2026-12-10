@@ -87,7 +87,7 @@
       },
       {
        "tipo": "button",
-       "texto": "Clique aqui e aprenda a crocheta-lo",
+       "texto": "Clique aqui e aprenda a crochetá-lo",
        "link": "https://hotmart.com/pt-br/marketplace/produtos/videoaula-xale-magnolia/A83231204O?sck=HOTMART_SITE&search=d7640b59-b852-449e-8487-11b08115eaee&hotfeature=33"
       }
      ]
@@ -137,6 +137,7 @@
                  "alt": "Original 562 | 1000m+",
                  "w": null,
                  "h": null,
+                 "link": "/original-562-562u/",
                  "legenda": "Original 562 | 1000m+"
                 }
                ],
@@ -144,16 +145,6 @@
                 "desktop": 1
                },
                "autoplay": 5000
-              }
-             ]
-            },
-            {
-             "tipo": "grupo",
-             "blocos": [
-              {
-               "tipo": "button",
-               "texto": "Compre pelo WhatsApp",
-               "link": "https://api.whatsapp.com/send?phone=%2B5516988081463&fbclid=IwAR23f8ntf8VNrXOmmZ9Hvcic2N1mTVdTx691c1LtnBwdqvNQlZN7seqZjLE"
               }
              ]
             }

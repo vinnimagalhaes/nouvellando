@@ -93,7 +93,7 @@
       },
       {
        "tipo": "button",
-       "texto": "Clique aqui e aprenda a crocheta-lo",
+       "texto": "Clique aqui e aprenda a crochetá-lo",
        "link": "https://hotmart.com/pt-br/marketplace/produtos/xale-epiona/A98488160V?sck=HOTMART_SITE&search=b018b844-07a0-4859-957a-d535a454ff71&hotfeature=33"
       }
      ]
@@ -140,16 +140,20 @@
                "slides": [
                 {
                  "src": "/wp-content/uploads/2026/01/Merino-ME14.jpg",
-                 "alt": "ME14",
+                 "alt": "Merino ME14",
                  "w": null,
                  "h": null,
-                 "legenda": "ME14"
+                 "legenda": "Merino ME14",
+                 "link": "/fios-nouvellando/",
+                 "indisponivel": true,
+                 "convite": "Escolha outro fio para o seu Epiona"
                 },
                 {
                  "src": "/wp-content/uploads/2024/08/Original-110.jpeg",
                  "alt": "Original 110 | 1000m+",
                  "w": null,
                  "h": null,
+                 "link": "/original-110/",
                  "legenda": "Original 110 | 1000m+"
                 },
                 {
@@ -157,6 +161,7 @@
                  "alt": "Original 619UV | 1000m+",
                  "w": null,
                  "h": null,
+                 "link": "/original-619uv-2/",
                  "legenda": "Original 619UV | 1000m+"
                 }
                ],
@@ -164,16 +169,6 @@
                 "desktop": 1
                },
                "autoplay": 5000
-              }
-             ]
-            },
-            {
-             "tipo": "grupo",
-             "blocos": [
-              {
-               "tipo": "button",
-               "texto": "Compre pelo WhatsApp",
-               "link": "https://api.whatsapp.com/send?phone=%2B5516988081463&fbclid=IwAR23f8ntf8VNrXOmmZ9Hvcic2N1mTVdTx691c1LtnBwdqvNQlZN7seqZjLE"
               }
              ]
             }

@@ -81,7 +81,7 @@
       },
       {
        "tipo": "button",
-       "texto": "Clique aqui e aprenda a crocheta-lo",
+       "texto": "Clique aqui e aprenda a crochetá-lo",
        "link": "https://hotmart.com/pt-br/marketplace/produtos/videoaula-xale-september/C85300414S?sck=HOTMART_SITE&search=b531c44d-b3aa-4f18-b42d-6b8e1351e367&hotfeature=33"
       }
      ]
@@ -134,6 +134,7 @@
                    "alt": "Original 559 | 1100m+",
                    "w": null,
                    "h": null,
+                   "link": "/original-559-559u/",
                    "legenda": "Original 559 | 1100m+"
                   }
                  ],
@@ -141,16 +142,6 @@
                   "desktop": 1
                  },
                  "autoplay": 5000
-                }
-               ]
-              },
-              {
-               "tipo": "grupo",
-               "blocos": [
-                {
-                 "tipo": "button",
-                 "texto": "Compre pelo WhatsApp",
-                 "link": "https://api.whatsapp.com/send?phone=%2B5516988081463&fbclid=IwAR23f8ntf8VNrXOmmZ9Hvcic2N1mTVdTx691c1LtnBwdqvNQlZN7seqZjLE"
                 }
                ]
               }

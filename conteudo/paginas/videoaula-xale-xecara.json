@@ -87,7 +87,7 @@
       },
       {
        "tipo": "button",
-       "texto": "Clique aqui e aprenda a crocheta-lo",
+       "texto": "Clique aqui e aprenda a crochetá-lo",
        "link": "https://hotmart.com/pt-br/marketplace/produtos/videoaula-xale-xecara/X102701934P?sck=HOTMART_SITE&search=11f490ae-8122-4b0e-a632-f2f550e0c316&hotfeature=33"
       }
      ]
@@ -137,6 +137,7 @@
                  "alt": "Original 721 | 1100m+",
                  "w": null,
                  "h": null,
+                 "link": "/original-721-721u/",
                  "legenda": "Original 721 | 1100m+"
                 },
                 {
@@ -144,6 +145,7 @@
                  "alt": "Twinkle 748T | 1100m+",
                  "w": null,
                  "h": null,
+                 "link": "/twinkle-748t-748ut/",
                  "legenda": "Twinkle 748T | 1100m+"
                 }
                ],
@@ -151,16 +153,6 @@
                 "desktop": 1
                },
                "autoplay": 5000
-              }
-             ]
-            },
-            {
-             "tipo": "grupo",
-             "blocos": [
-              {
-               "tipo": "button",
-               "texto": "Compre pelo WhatsApp",
-               "link": "https://api.whatsapp.com/send?phone=%2B5516988081463&fbclid=IwAR23f8ntf8VNrXOmmZ9Hvcic2N1mTVdTx691c1LtnBwdqvNQlZN7seqZjLE"
               }
              ]
             }

@@ -170,6 +170,72 @@
     if (v0) { sel.cabos = v0.cabos; sel.brilho = v0.brilho; sel.m = v0.faixas[0].m; }
     var selectM = $('.metragem', pdp);
 
+    // Lista de metragens própria (a do celular ocupa a tela toda no iPhone):
+    // botão com a metragem escolhida e uma lista curta com rolagem.
+    var botaoM = null, listaM = null;
+    if (selectM) {
+      var caixaM = document.createElement('div');
+      caixaM.className = 'seletor';
+      selectM.parentNode.insertBefore(caixaM, selectM);
+      caixaM.appendChild(selectM);
+      selectM.removeAttribute('id');
+      selectM.tabIndex = -1;
+      selectM.setAttribute('aria-hidden', 'true');
+      botaoM = document.createElement('button');
+      botaoM.type = 'button';
+      botaoM.id = 'metragem';
+      botaoM.className = 'input seletor__botao';
+      botaoM.setAttribute('aria-haspopup', 'listbox');
+      botaoM.setAttribute('aria-expanded', 'false');
+      listaM = document.createElement('ul');
+      listaM.className = 'seletor__lista';
+      listaM.setAttribute('role', 'listbox');
+      listaM.hidden = true;
+      caixaM.appendChild(botaoM);
+      caixaM.appendChild(listaM);
+      botaoM.addEventListener('click', function () { listaM.hidden ? abreListaM() : fechaListaM(); });
+      botaoM.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+        e.preventDefault();
+        var ms = $$('li', listaM).map(function (li) { return +li.dataset.m; });
+        var i = ms.indexOf(sel.m) + (e.key === 'ArrowDown' ? 1 : -1);
+        if (i >= 0 && i < ms.length) { sel.m = ms[i]; pinta(); }
+      });
+      listaM.addEventListener('click', function (e) {
+        var li = e.target.closest('li[data-m]');
+        if (!li) return;
+        sel.m = +li.dataset.m; fechaListaM(); pinta(); botaoM.focus();
+      });
+      document.addEventListener('click', function (e) { if (!caixaM.contains(e.target)) fechaListaM(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !listaM.hidden) { fechaListaM(); botaoM.focus(); } });
+    }
+    function abreListaM() {
+      listaM.hidden = false;
+      botaoM.setAttribute('aria-expanded', 'true');
+      var on = $('li[aria-selected="true"]', listaM);
+      if (on) listaM.scrollTop = on.offsetTop - listaM.clientHeight / 2 + on.offsetHeight / 2;
+      // Se a lista abriu perto do fim da tela, rola a página só o bastante para
+      // aparecerem umas 3 metragens (assim o preço lá em cima continua à vista)
+      var li = $('li', listaM);
+      var alvo = listaM.getBoundingClientRect().top + (li ? li.offsetHeight * 3 : 120) + 8;
+      var falta = alvo - (window.innerHeight - 16);
+      if (falta > 0) window.scrollBy({ top: falta, behavior: 'smooth' });
+    }
+    function fechaListaM() {
+      if (!listaM || listaM.hidden) return;
+      listaM.hidden = true;
+      botaoM.setAttribute('aria-expanded', 'false');
+    }
+    function desenhaListaM(faixas) {
+      if (!botaoM) return;
+      botaoM.textContent = sel.m + ' m';
+      botaoM.disabled = faixas.length < 2;
+      listaM.innerHTML = faixas.map(function (f) {
+        var on = f.m === sel.m;
+        return '<li role="option" data-m="' + f.m + '" aria-selected="' + on + '">' + f.m + ' m</li>';
+      }).join('');
+    }
+
     function variacao() {
       return P.variacoes.filter(function (v) { return v.cabos === sel.cabos && (!sel.brilho || v.brilho === sel.brilho); })[0] ||
              P.variacoes.filter(function (v) { return v.cabos === sel.cabos; })[0] || P.variacoes[0];
@@ -185,6 +251,7 @@
         selectM.innerHTML = v.faixas.map(function (f) { return '<option value="' + f.m + '">' + f.m + ' m</option>'; }).join('');
         var f = v.faixas.filter(function (x) { return x.m === atual; })[0] || v.faixas[0];
         sel.m = f.m; selectM.value = f.m; selectM.disabled = v.faixas.length < 2;
+        desenhaListaM(v.faixas);
       }
       var fx = faixa(v);
       var preco = $('[data-preco]', pdp);
@@ -315,9 +382,19 @@
   var POR_VEZ = 48;
   var abasDegrade = document.querySelector('[data-abas-degrade]');
   function abaAtual() { return abasDegrade ? (abasDegrade.querySelector('[aria-selected="true"]') || {}).getAttribute('data-aba-tipo') : ''; }
+  // Aba "todos" (padrão) mostra com e sem degradê misturados
+  function filtroTipo(tipo) { return tipo && tipo !== 'todos' ? '[data-tipo="' + tipo + '"]' : ''; }
   function escondidas(grade) {
-    var tipo = grade.getAttribute('data-aba');
-    return Array.prototype.slice.call(grade.querySelectorAll('.col.mais' + (tipo ? '[data-tipo="' + tipo + '"]' : '')));
+    return Array.prototype.slice.call(grade.querySelectorAll('.col.mais' + filtroTipo(grade.getAttribute('data-aba'))));
+  }
+  // Ao trocar de aba, recomeça o "Ver mais cores": só as primeiras POR_VEZ cores da aba aparecem
+  function repagina(grade) {
+    if (!grade.nextElementSibling || !grade.nextElementSibling.querySelector('[data-ver-mais]')) return;
+    var sel = filtroTipo(grade.getAttribute('data-aba'));
+    Array.prototype.forEach.call(grade.children, function (c) { if (c.classList.contains('col')) c.classList.remove('mais'); });
+    var cols = grade.querySelectorAll(':scope > .col' + sel);
+    if (cols.length <= 2 * POR_VEZ) return;   // aba com poucas cores: mostra todas de uma vez
+    Array.prototype.slice.call(cols, POR_VEZ).forEach(function (c) { c.classList.add('mais'); });
   }
   function atualizaVerMais() {
     document.querySelectorAll('[data-ver-mais]').forEach(function (btn) {
@@ -339,22 +416,24 @@
       if (on && foco) b.focus();
     });
     document.querySelectorAll('[data-pill-tipo]').forEach(function (p) { p.hidden = p.getAttribute('data-pill-tipo') !== tipo; });
-    document.querySelectorAll('.linha--cards[data-aba]').forEach(function (g) { g.setAttribute('data-aba', tipo); });
+    document.querySelectorAll('.linha--cards[data-aba]').forEach(function (g) { g.setAttribute('data-aba', tipo); repagina(g); });
     aplicaCores();
-    if (history.replaceState) history.replaceState(null, '', tipo === 'sem' ? '#sem-degrade' : location.pathname + location.search);
+    if (history.replaceState) history.replaceState(null, '', tipo === 'sem' ? '#sem-degrade' : tipo === 'com' ? '#com-degrade' : location.pathname + location.search);
   }
   if (abasDegrade) {
     abasDegrade.addEventListener('click', function (e) {
       var b = e.target.closest('[data-aba-tipo]');
-      if (b) { escolheAba(b.getAttribute('data-aba-tipo')); lembra('aba', b.getAttribute('data-aba-tipo')); }
+      if (b && !b.disabled) { escolheAba(b.getAttribute('data-aba-tipo')); lembra('aba', b.getAttribute('data-aba-tipo')); }
     });
     abasDegrade.addEventListener('keydown', function (e) {
-      var outra = abaAtual() === 'com' ? 'sem' : 'com';
-      var bOutra = abasDegrade.querySelector('[data-aba-tipo="' + outra + '"]');
-      if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && bOutra && !bOutra.disabled) { escolheAba(outra, true); lembra('aba', outra); }
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      var ativas = Array.prototype.filter.call(abasDegrade.querySelectorAll('[data-aba-tipo]'), function (b) { return !b.disabled; })
+        .map(function (b) { return b.getAttribute('data-aba-tipo'); });
+      var i = ativas.indexOf(abaAtual()) + (e.key === 'ArrowRight' ? 1 : -1);
+      var outra = ativas[(i + ativas.length) % ativas.length];
+      if (outra && outra !== abaAtual()) { escolheAba(outra, true); lembra('aba', outra); }
     });
-    var bSem = abasDegrade.querySelector('[data-aba-tipo="sem"]');
-    var abaSalva = location.hash === '#sem-degrade' ? 'sem' : lembrado('aba');
+    var abaSalva = location.hash === '#sem-degrade' ? 'sem' : location.hash === '#com-degrade' ? 'com' : lembrado('aba');
     var bSalva = abaSalva && abasDegrade.querySelector('[data-aba-tipo="' + abaSalva + '"]');
     if (bSalva && !bSalva.disabled && abaSalva !== abaAtual()) escolheAba(abaSalva);
   }
@@ -374,7 +453,7 @@
       Array.prototype.forEach.call(g.children, function (c) {
         if (!c.classList.contains('col')) return;
         var cores = (c.getAttribute('data-cores') || '').split(' ');
-        var naAba = !tipo || !g.hasAttribute('data-aba') || c.getAttribute('data-tipo') === tipo;
+        var naAba = !tipo || tipo === 'todos' || !g.hasAttribute('data-aba') || c.getAttribute('data-tipo') === tipo;
         if (naAba) cores.forEach(function (x) { if (x) existem[x] = true; });
         var ok = !sel.length || sel.some(function (x) { return cores.indexOf(x) >= 0; });
         c.classList.toggle('fora-cor', !ok);

@@ -87,7 +87,7 @@
       },
       {
        "tipo": "button",
-       "texto": "Clique aqui e aprenda a crocheta-lo",
+       "texto": "Clique aqui e aprenda a crochetá-lo",
        "link": "https://hotmart.com/pt-br/marketplace/produtos/video-aula-xale-theia/N69864266N?sck=HOTMART_SITE&search=a65081be-a8da-40c4-8e82-203653697b28&hotfeature=33"
       }
      ]
@@ -140,6 +140,7 @@
                    "alt": "Twinkle 428UT | 1000m+",
                    "w": null,
                    "h": null,
+                   "link": "/twinkle-428t-428ut/",
                    "legenda": "Twinkle 428UT | 1000m+"
                   },
                   {
@@ -147,6 +148,7 @@
                    "alt": "Original 359 | 1300m+",
                    "w": null,
                    "h": null,
+                   "link": "/original-359-359u/",
                    "legenda": "Original 359 | 1300m+"
                   }
                  ],
@@ -154,16 +156,6 @@
                   "desktop": 1
                  },
                  "autoplay": 5000
-                }
-               ]
-              },
-              {
-               "tipo": "grupo",
-               "blocos": [
-                {
-                 "tipo": "button",
-                 "texto": "Compre pelo WhatsApp",
-                 "link": "https://api.whatsapp.com/send?phone=%2B5516988081463&fbclid=IwAR23f8ntf8VNrXOmmZ9Hvcic2N1mTVdTx691c1LtnBwdqvNQlZN7seqZjLE"
                 }
                ]
               }

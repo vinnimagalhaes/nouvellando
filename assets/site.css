@@ -251,8 +251,12 @@ a.carrossel__img:hover img{transform:scale(1.04)}
 .busca__vazio{color:var(--color-muted);padding:8px 0 16px}
 
 /* Preço nos cards */
-.carrossel--card>.price,.imagem--card>.price{text-align:center;font-size:var(--text-sm);padding:2px var(--space-3) 0;margin:0}
+.carrossel--card>.price,.carrossel--card .carrossel__slide>.price,.imagem--card>.price{text-align:center;font-size:var(--text-sm);padding:2px var(--space-3) 0;margin:0}
 .carrossel--card .carrossel__pontos{margin-top:6px}
+.carrossel__slide--indisponivel .carrossel__img img{opacity:.55;filter:grayscale(.35)}
+.carrossel__slide .indisponivel{text-align:center;font-size:var(--text-sm);color:var(--color-muted);margin:2px var(--space-3) 0}
+.carrossel__slide .convite{display:block;text-align:center;font-size:var(--text-sm);font-weight:var(--weight-semibold);color:var(--color-brand);text-decoration:underline;text-underline-offset:3px;padding:6px var(--space-3) 0}
+.carrossel__slide .convite:hover{color:var(--color-ink)}
 
 /* Página de produto */
 .loja .pdp__info{gap:var(--space-4)}
@@ -273,6 +277,17 @@ a.carrossel__img:hover img{transform:scale(1.04)}
 .swatch img{width:100%;height:100%;object-fit:cover}
 .swatch.on{box-shadow:0 0 0 2px var(--color-brand)}
 .metragem{width:100%;max-width:240px}
+.seletor{position:relative;width:100%;max-width:240px}
+.seletor .metragem{display:none}
+.seletor__botao{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.seletor__botao::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:var(--dur-fast)}
+.seletor__botao[aria-expanded="true"]::after{transform:translateY(2px) rotate(-135deg)}
+.seletor__botao:disabled{cursor:default}
+.seletor__botao:disabled::after{display:none}
+.seletor__lista{position:absolute;z-index:30;top:calc(100% + 4px);left:0;right:0;margin:0;padding:4px;list-style:none;background:var(--color-surface);border:1px solid var(--color-line);border-radius:var(--radius-md);box-shadow:var(--shadow-md);max-height:262px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.seletor__lista li{padding:9px 12px;border-radius:var(--radius-sm);cursor:pointer;line-height:1.3}
+.seletor__lista li:hover{background:var(--color-tint)}
+.seletor__lista li[aria-selected="true"]{background:var(--color-tint);font-weight:600}
 .loja .qty-row .btn{flex:1}
 .loja .btn--wa{width:100%}
 .loja .trust{margin:0}

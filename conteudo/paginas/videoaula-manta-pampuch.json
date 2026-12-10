@@ -117,7 +117,7 @@
       },
       {
        "tipo": "button",
-       "texto": "Clique aqui e aprenda a crocheta-la",
+       "texto": "Clique aqui e aprenda a crochetá-la",
        "link": "https://hotmart.com/pt-br/marketplace/produtos/manta-pampuch/H95260398X?sck=HOTMART_SITE&search=05955bf5-6e36-493f-9707-4595a9bcef56&hotfeature=33"
       }
      ]
@@ -167,6 +167,7 @@
                  "alt": "Original 577U | 1000m+",
                  "w": null,
                  "h": null,
+                 "link": "/original-577-577u/",
                  "legenda": "Original 577U | 1000m+"
                 }
                ],
@@ -174,16 +175,6 @@
                 "desktop": 1
                },
                "autoplay": 5000
-              }
-             ]
-            },
-            {
-             "tipo": "grupo",
-             "blocos": [
-              {
-               "tipo": "button",
-               "texto": "Compre pelo WhatsApp",
-               "link": "https://api.whatsapp.com/send?phone=%2B5516988081463&fbclid=IwAR23f8ntf8VNrXOmmZ9Hvcic2N1mTVdTx691c1LtnBwdqvNQlZN7seqZjLE"
               }
              ]
             }

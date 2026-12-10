@@ -93,7 +93,7 @@
       },
       {
        "tipo": "button",
-       "texto": "Clique aqui e aprenda a crocheta-lo",
+       "texto": "Clique aqui e aprenda a crochetá-lo",
        "link": "https://hotmart.com/pt-br/marketplace/produtos/videoaula-xale-lilka/B73259444L?sck=HOTMART_SITE&search=a2b4997a-0b82-44b6-b7b2-53db2a8d2e57&hotfeature=33"
       }
      ]
@@ -143,6 +143,7 @@
                  "alt": "Original 349U | 1000m+",
                  "w": null,
                  "h": null,
+                 "link": "/original-349-349u/",
                  "legenda": "Original 349U | 1000m+"
                 },
                 {
@@ -150,6 +151,7 @@
                  "alt": "Original 474 | 1200m+",
                  "w": null,
                  "h": null,
+                 "link": "/original-474/",
                  "legenda": "Original 474 | 1200m+"
                 },
                 {
@@ -157,6 +159,7 @@
                  "alt": "Twinkle 474 | 1100m+",
                  "w": null,
                  "h": null,
+                 "link": "/twinkle-474t/",
                  "legenda": "Twinkle 474 | 1100m+"
                 }
                ],
@@ -164,16 +167,6 @@
                 "desktop": 1
                },
                "autoplay": 5000
-              }
-             ]
-            },
-            {
-             "tipo": "grupo",
-             "blocos": [
-              {
-               "tipo": "button",
-               "texto": "Compre pelo WhatsApp",
-               "link": "https://api.whatsapp.com/send?phone=%2B5516988081463&fbclid=IwAR23f8ntf8VNrXOmmZ9Hvcic2N1mTVdTx691c1LtnBwdqvNQlZN7seqZjLE"
               }
              ]
             }

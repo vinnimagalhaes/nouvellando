@@ -75,7 +75,7 @@
       },
       {
        "tipo": "button",
-       "texto": "Clique aqui e aprenda a crocheta-lo",
+       "texto": "Clique aqui e aprenda a crochetá-lo",
        "link": "https://hotmart.com/pt-br/marketplace/produtos/videoaula-xale-eirene/G104323202U?sck=HOTMART_SITE&search=7ff4dbeb-8fa5-4eb2-bc6f-ae039779fd48&hotfeature=33"
       }
      ]
@@ -113,6 +113,7 @@
          "alt": "Bouclé C013",
          "w": null,
          "h": null,
+         "link": "/boucle-c013-2/",
          "legenda": "Bouclé C013"
         }
        ],
@@ -144,16 +145,6 @@
        "autoplay": 5000
       }
      ]
-    }
-   ]
-  },
-  {
-   "tipo": "grupo",
-   "blocos": [
-    {
-     "tipo": "button",
-     "texto": "Compre pelo WhatsApp",
-     "link": "https://api.whatsapp.com/send?phone=%2B5516988081463&fbclid=IwAR23f8ntf8VNrXOmmZ9Hvcic2N1mTVdTx691c1LtnBwdqvNQlZN7seqZjLE"
     }
    ]
   }

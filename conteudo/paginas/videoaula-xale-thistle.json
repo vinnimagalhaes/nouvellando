@@ -87,7 +87,7 @@
       },
       {
        "tipo": "button",
-       "texto": "Clique aqui e aprenda a crocheta-lo",
+       "texto": "Clique aqui e aprenda a crochetá-lo",
        "link": "https://hotmart.com/pt-br/marketplace/produtos/xale-thistle/J75149215P?sck=HOTMART_SITE&search=818739fe-b448-4067-9f5f-15915569b48b&hotfeature=33"
       }
      ]
@@ -140,6 +140,7 @@
                    "alt": "Original 442U | 1100m+",
                    "w": null,
                    "h": null,
+                   "link": "/original-442-442u/",
                    "legenda": "Original 442U | 1100m+"
                   },
                   {
@@ -147,6 +148,7 @@
                    "alt": "Original 478 | 1000m+",
                    "w": null,
                    "h": null,
+                   "link": "/original-478-478u/",
                    "legenda": "Original 478 | 1000m+"
                   }
                  ],
@@ -154,16 +156,6 @@
                   "desktop": 1
                  },
                  "autoplay": 5000
-                }
-               ]
-              },
-              {
-               "tipo": "grupo",
-               "blocos": [
-                {
-                 "tipo": "button",
-                 "texto": "Compre pelo WhatsApp",
-                 "link": "https://api.whatsapp.com/send?phone=%2B5516988081463&fbclid=IwAR23f8ntf8VNrXOmmZ9Hvcic2N1mTVdTx691c1LtnBwdqvNQlZN7seqZjLE"
                 }
                ]
               }

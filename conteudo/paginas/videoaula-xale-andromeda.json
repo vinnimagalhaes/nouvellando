@@ -81,7 +81,7 @@
       },
       {
        "tipo": "button",
-       "texto": "Clique aqui e aprenda a crocheta-lo",
+       "texto": "Clique aqui e aprenda a crochetá-lo",
        "link": "https://hotmart.com/pt-br/marketplace/produtos/videoaula-xale-andromeda/L79352619D?sck=HOTMART_SITE&search=a8d14a62-f6dd-4daf-8b46-7702b2b3b4d6&hotfeature=33"
       }
      ]
@@ -128,6 +128,7 @@
                "alt": "Original 558 | 1100m+",
                "w": null,
                "h": null,
+               "link": "/original-558-558u/",
                "legenda": "Original 558 | 1100m+"
               },
               {
@@ -135,6 +136,7 @@
                "alt": "Original 567 | 1000m+",
                "w": null,
                "h": null,
+               "link": "/original-567-567u/",
                "legenda": "Original 567 | 1000m+"
               }
              ],
@@ -142,16 +144,6 @@
               "desktop": 1
              },
              "autoplay": 5000
-            }
-           ]
-          },
-          {
-           "tipo": "grupo",
-           "blocos": [
-            {
-             "tipo": "button",
-             "texto": "Compre pelo WhatsApp",
-             "link": "https://api.whatsapp.com/send?phone=%2B5516988081463&fbclid=IwAR23f8ntf8VNrXOmmZ9Hvcic2N1mTVdTx691c1LtnBwdqvNQlZN7seqZjLE"
             }
            ]
           }

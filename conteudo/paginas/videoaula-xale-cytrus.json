@@ -87,7 +87,7 @@
       },
       {
        "tipo": "button",
-       "texto": "Clique aqui e aprenda a crocheta-lo",
+       "texto": "Clique aqui e aprenda a crochetá-lo",
        "link": "https://hotmart.com/pt-br/marketplace/produtos/videoaula-xale-cytrus/B101546710K?sck=HOTMART_SITE&search=ebafc45a-56b4-4e69-8102-091583e63257&hotfeature=33"
       }
      ]
@@ -128,6 +128,7 @@
            "alt": "Original 713 | 1200m+",
            "w": null,
            "h": null,
+           "link": "/original-713-713u/",
            "legenda": "Original 713 | 1200m+"
           },
           {
@@ -135,6 +136,7 @@
            "alt": "Original 697M | 200m+",
            "w": null,
            "h": null,
+           "link": "/original-697m-2/",
            "legenda": "Original 697M | 200m+"
           }
          ],
@@ -142,16 +144,6 @@
           "desktop": 1
          },
          "autoplay": 5000
-        }
-       ]
-      },
-      {
-       "tipo": "grupo",
-       "blocos": [
-        {
-         "tipo": "button",
-         "texto": "Compre pelo WhatsApp",
-         "link": "https://api.whatsapp.com/send?phone=%2B5516988081463&fbclid=IwAR23f8ntf8VNrXOmmZ9Hvcic2N1mTVdTx691c1LtnBwdqvNQlZN7seqZjLE"
         }
        ]
       }

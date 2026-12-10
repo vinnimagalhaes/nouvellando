@@ -69,7 +69,7 @@
       },
       {
        "tipo": "button",
-       "texto": "Clique aqui e aprenda a crocheta-lo",
+       "texto": "Clique aqui e aprenda a crochetá-lo",
        "link": "https://hotmart.com/pt-br/marketplace/produtos/videoaula-xale-little-ruby/T81256436S?sck=HOTMART_SITE&search=dbb04b9a-03e6-410e-affc-a11fd542f35a&hotfeature=33"
       }
      ]
@@ -116,26 +116,19 @@
                "slides": [
                 {
                  "src": "/wp-content/uploads/2023/02/R004.jpg",
-                 "alt": "Indisponível",
+                 "alt": "Ruby R004",
                  "w": null,
                  "h": null,
-                 "legenda": "Indisponível"
+                 "legenda": "Ruby R004",
+                 "link": "/fios-nouvellando/",
+                 "indisponivel": true,
+                 "convite": "Escolha outro fio para o seu Little Ruby"
                 }
                ],
                "por_tela": {
                 "desktop": 1
                },
                "autoplay": 5000
-              }
-             ]
-            },
-            {
-             "tipo": "grupo",
-             "blocos": [
-              {
-               "tipo": "button",
-               "texto": "Compre pelo WhatsApp",
-               "link": "https://api.whatsapp.com/send?phone=%2B5516988081463&fbclid=IwAR23f8ntf8VNrXOmmZ9Hvcic2N1mTVdTx691c1LtnBwdqvNQlZN7seqZjLE"
               }
              ]
             }
