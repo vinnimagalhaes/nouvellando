@@ -43,5 +43,9 @@
  "/fio-original-2/": "/fio-original/",
  "_sobre_sistema": "Páginas de sistema do WordPress (WooCommerce), vazias no site novo.",
  "/loja/": "/fios-nouvellando/",
- "/minha-conta/": "/"
+ "/minha-conta/": "/",
+ "_sobre_search_console": "Endereços antigos que o Search Console mostrava como 404 em 09/12/2026.",
+ "/catalogo-de-novelos/": "/fios-nouvellando/",
+ "/e-floating-buttons/fio-merino/": "/fios-nouvellando/",
+ "/e-floating-buttons/fio-merino/feed/": "/fios-nouvellando/"
 }
