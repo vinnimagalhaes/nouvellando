@@ -447,7 +447,8 @@
     var tipo = abaAtual();
     var sel = filtro ? Array.prototype.map.call(filtro.querySelectorAll('[data-cor][aria-pressed="true"]'),
       function (b) { return b.getAttribute('data-cor'); }) : [];
-    var existem = {}, achados = 0;
+    // Várias cores marcadas = novelos que têm TODAS elas (azul e vermelho, não azul ou vermelho)
+    var existem = {}, combinam = {}, achados = 0;
     grades.forEach(function (g) {
       g.classList.toggle('filtrando', sel.length > 0);
       Array.prototype.forEach.call(g.children, function (c) {
@@ -455,17 +456,20 @@
         var cores = (c.getAttribute('data-cores') || '').split(' ');
         var naAba = !tipo || tipo === 'todos' || !g.hasAttribute('data-aba') || c.getAttribute('data-tipo') === tipo;
         if (naAba) cores.forEach(function (x) { if (x) existem[x] = true; });
-        var ok = !sel.length || sel.some(function (x) { return cores.indexOf(x) >= 0; });
+        var ok = sel.every(function (x) { return cores.indexOf(x) >= 0; });
+        if (naAba && ok) cores.forEach(function (x) { if (x) combinam[x] = true; });
         c.classList.toggle('fora-cor', !ok);
         if (ok && naAba && sel.length) achados++;
       });
     });
     if (filtro) {
-      // Cor que não existe na aba atual: botão some (e deixa de estar marcado)
+      // Cor que não existe na aba atual: botão some (e deixa de estar marcado).
+      // Com cores já marcadas, só ficam as que aparecem junto com elas em algum novelo.
       var apagou = false;
       filtro.querySelectorAll('[data-cor]').forEach(function (b) {
-        var tem = !!existem[b.getAttribute('data-cor')];
-        b.hidden = !tem;
+        var cor = b.getAttribute('data-cor');
+        var tem = !!existem[cor];
+        b.hidden = !(sel.length && achados ? combinam[cor] : tem);
         if (!tem && b.getAttribute('aria-pressed') === 'true') { b.setAttribute('aria-pressed', 'false'); apagou = true; }
       });
       if (apagou) return aplicaCores();
@@ -474,8 +478,8 @@
       conta.hidden = !sel.length;
       conta.textContent = sel.length;
       filtro.querySelector('[data-status-cores]').textContent = !sel.length ? '' :
-        achados === 0 ? 'Nenhum novelo com essa cor aqui.' :
-        achados + (achados === 1 ? ' novelo com ' : ' novelos com ') + (sel.length === 1 ? 'essa cor' : 'essas cores');
+        achados === 0 ? (sel.length === 1 ? 'Nenhum novelo com essa cor aqui.' : 'Nenhum novelo com as cores selecionadas aqui.') :
+        achados + (achados === 1 ? ' novelo com ' : ' novelos com ') + (sel.length === 1 ? 'essa cor' : 'as cores selecionadas');
     }
     atualizaVerMais();
   }
