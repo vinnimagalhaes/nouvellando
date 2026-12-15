@@ -2,6 +2,8 @@
  "dominio": "https://nouvellando.com.br",
  "nome": "Nouvellando®",
  "aviso": {
+  "_sobre": "Faixa escura no topo de todas as páginas. ativo: true mostra, false esconde (o texto fica guardado para a próxima vez).",
+  "ativo": false,
   "titulo": "Férias Nouvellando!",
   "texto": "Os pedidos serão retomados em 01/12 e enviados a partir de 18/12."
  },

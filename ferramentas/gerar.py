@@ -1423,9 +1423,10 @@ def cabecalho(ctx):
                          f'<ul>{sub}</ul></li>')
         else:
             itens.append(f'<li><a href="{esc(ctx.rel(m["link"]))}"{ativo}>{esc(m["texto"])}</a></li>')
-    aviso = SITE["aviso"]
-    return f"""<div class="announce"><b>{esc(aviso['titulo'])}</b> {esc(aviso['texto'])}</div>
-<header class="header">
+    aviso = SITE.get("aviso") or {}
+    faixa = (f'<div class="announce"><b>{esc(aviso["titulo"])}</b> {esc(aviso["texto"])}</div>\n'
+             if aviso.get("ativo", True) else "")
+    return f"""{faixa}<header class="header">
   <div class="wrap header__row">
     <a href="{ctx.rel('/')}" class="logo logo--img" aria-label="Nouvellando® by Claudia Gerth – início">
       <img class="logo__img" src="{ctx.asset('marca/logo-nome.png')}" alt="Nouvellando® by Claudia Gerth" width="900" height="152">
