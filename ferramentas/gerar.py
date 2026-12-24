@@ -11,6 +11,7 @@ Uso:
 
 Só usa a biblioteca padrão do Python.
 """
+import datetime
 import html
 import json
 import re
@@ -289,6 +290,22 @@ def junta(*classes):
     return " ".join(c for c in classes if c)
 
 
+def ms_brasilia(dia, fim=False):
+    """Instante (ms) em que o dia AAAA-MM-DD começa em Brasília; com fim=True, em que ele termina."""
+    d = datetime.datetime.strptime(dia, "%Y-%m-%d").replace(
+        tzinfo=datetime.timezone(datetime.timedelta(hours=-3)))
+    return int((d + datetime.timedelta(days=1 if fim else 0)).timestamp() * 1000)
+
+
+# Slides com "ate" (AAAA-MM-DD) saem sozinhos do carrossel depois desse dia. Fica logo depois do
+# carrossel, antes de o site.js montar as setas e as bolinhas.
+TIRA_VENCIDOS = ("<script>(function(c){c.querySelectorAll('[data-ate]').forEach(function(s){"
+                 "if(Date.now()>=+s.getAttribute('data-ate'))s.remove()});"
+                 "if(c.querySelectorAll('.carrossel__slide').length<2)"
+                 "c.querySelectorAll('.carrossel__seta,.carrossel__pontos').forEach(function(n){n.remove()})"
+                 "})(document.currentScript.previousElementSibling)</script>")
+
+
 def r_carrossel(b, ctx, largura=600, variante=""):
     slides = b.get("slides", [])
     if not slides:
@@ -326,7 +343,8 @@ def r_carrossel(b, ctx, largura=600, variante=""):
             cap += '<p class="indisponivel">Indisponível no momento</p>'
             if s.get("convite") and s.get("link"):
                 cap += f'<a class="convite"{a_attrs(s["link"], ctx)}>{esc(s["convite"])} →</a>'
-        itens.append(f'<figure class="{classe_slide}">{fig}{cap}</figure>')
+        ate = f' data-ate="{ms_brasilia(s["ate"], fim=True)}"' if s.get("ate") else ""
+        itens.append(f'<figure class="{classe_slide}"{ate}>{fig}{cap}</figure>')
     auto = f' data-autoplay="{b["autoplay"]}"' if b.get("autoplay") and len(slides) > 1 else ""
     classe = junta("carrossel", "carrossel--card" if card else "", f"carrossel--{variante}" if variante else "",
                    "carrossel--multi" if por.get("desktop", 1) > 1 else "", cls_oculto(b))
@@ -339,7 +357,8 @@ def r_carrossel(b, ctx, largura=600, variante=""):
         if not card or varios:
             nav += '<div class="carrossel__pontos"></div>'
     preco = preco_card(next(s["link"] for s in slides if s.get("link")), ctx) if card and not varios else ""
-    return (f'<div class="{classe}"{estilo}{auto}><div class="carrossel__trilho">{"".join(itens)}</div>{nav}{preco}</div>')
+    return (f'<div class="{classe}"{estilo}{auto}><div class="carrossel__trilho">{"".join(itens)}</div>{nav}{preco}</div>'
+            + (TIRA_VENCIDOS if any(s.get("ate") for s in slides) else ""))
 
 
 def r_bloco(b, ctx, opcoes=None):
@@ -1424,8 +1443,18 @@ def cabecalho(ctx):
         else:
             itens.append(f'<li><a href="{esc(ctx.rel(m["link"]))}"{ativo}>{esc(m["texto"])}</a></li>')
     aviso = SITE.get("aviso") or {}
-    faixa = (f'<div class="announce"><b>{esc(aviso["titulo"])}</b> {esc(aviso["texto"])}</div>\n'
-             if aviso.get("ativo", True) else "")
+    faixa = ""
+    if aviso and aviso.get("ativo", True):
+        lk = (f' <a{a_attrs(aviso["link"], ctx)}>{esc(aviso.get("link_texto") or "Saiba mais")} →</a>'
+              if aviso.get("link") else "")
+        # Com data de início ou fim, a faixa nasce escondida e só aparece dentro do período
+        de, ate = aviso.get("inicio"), aviso.get("fim")
+        prazo = (f"<script>(function(a,t){{if(t>={ms_brasilia(de) if de else 0}"
+                 + (f"&&t<{ms_brasilia(ate, fim=True)}" if ate else "")
+                 + ")a.hidden=false})(document.currentScript.previousElementSibling,Date.now())</script>"
+                 if de or ate else "")
+        faixa = (f'<div class="announce"{" hidden" if prazo else ""}><b>{esc(aviso["titulo"])}</b> '
+                 f'{esc(aviso["texto"])}{lk}</div>{prazo}\n')
     return f"""{faixa}<header class="header">
   <div class="wrap header__row">
     <a href="{ctx.rel('/')}" class="logo logo--img" aria-label="Nouvellando® by Claudia Gerth – início">

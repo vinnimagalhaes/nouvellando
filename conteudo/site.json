@@ -2,8 +2,17 @@
  "dominio": "https://nouvellando.com.br",
  "nome": "Nouvellando®",
  "aviso": {
-  "_sobre": "Faixa escura no topo de todas as páginas. ativo: true mostra, false esconde (o texto fica guardado para a próxima vez).",
-  "ativo": false,
+  "_sobre": "Faixa escura no topo de todas as páginas. ativo: true mostra, false esconde. Opcionais: inicio e fim (AAAA-MM-DD, horário de Brasília) fazem a faixa aparecer e sumir sozinha, os dois dias incluídos; link e link_texto põem um link no final.",
+  "ativo": true,
+  "inicio": "2026-12-25",
+  "fim": "2026-12-31",
+  "titulo": "Ainda dá tempo! 🎄",
+  "texto": "Novelos do Calendário do Advento com 10% off até 31/12.",
+  "link": "https://www.instagram.com/nouvellando",
+  "link_texto": "Veja os novelos"
+ },
+ "aviso_ferias": {
+  "_sobre": "Aviso de férias guardado. Para usar de novo, copie o título e o texto para o bloco aviso.",
   "titulo": "Férias Nouvellando!",
   "texto": "Os pedidos serão retomados em 01/12 e enviados a partir de 18/12."
  },

@@ -13,6 +13,8 @@
 .announce{background:var(--color-dark);color:var(--color-on-dark);text-align:center;font-size:1.07rem;line-height:1.4;padding:12px var(--space-4)}
 @media(max-width:767px){.announce{font-size:.82rem;padding:9px var(--space-4)}}
 .announce b{color:var(--color-accent);font-weight:var(--weight-semibold);margin-right:5px}
+.announce a{color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:var(--weight-semibold);white-space:nowrap}
+.announce a:hover{color:var(--color-accent)}
 
 /* ---------- Cabeçalho ---------- */
 .header{position:sticky;top:0;z-index:var(--z-header);background:rgba(251,248,244,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--color-line)}
