@@ -39,7 +39,7 @@ Todas as páginas mantêm o endereço do site atual, **menos os produtos**, que 
 O endereço antigo de cada produto (`/original-805-805u/`) continua existindo e leva para o novo, para o Google transferir o ranqueamento.
 A lista completa fica em `migracao/redirecionamentos-produtos.csv`; no servidor definitivo, o ideal é transformá-la em redirecionamentos 301.
 
-**Página de produto (loja):** as tabelas de preço viram opções (cor, cabos, com ou sem brilho, metragem). Preço e peso saem das próprias tabelas da página, então mudar um preço continua sendo editar a tabela no JSON do produto. O carrinho fica guardado no navegador e o pedido é finalizado pelo WhatsApp, com a mensagem já preenchida.
+**Página de produto (loja):** as tabelas de preço viram opções (cor, cabos, com ou sem brilho, metragem). Preço e peso saem das próprias tabelas da página, então mudar um preço continua sendo editar a tabela no JSON do produto. O carrinho fica guardado no navegador e o pedido é finalizado pelo WhatsApp, com a mensagem já preenchida. Se o peso dos novelos passar de 5 kg (`pedido_grande` em `conteudo/site.json`), o carrinho pede para consultar o frete pelo WhatsApp e avisa que a produção pode demorar mais. Com mais de 10 novelos, sem passar de 5 kg, ele só avisa da produção.
 
 Também mantidos iguais ao site atual: título da aba (`<title>`), meta description, títulos (H1, H2…) e o que aparece só no computador ou só no celular.
 

@@ -1478,6 +1478,9 @@ def rodape(ctx):
     r = SITE["rodape"]
     redes = "".join(f'<a href="{esc(x["link"])}" target="_blank" rel="noopener">{esc(x["texto"])}</a>' for x in r["redes"])
     produtos = "".join(f"<span>{esc(x)}</span>" for x in r["produtos"])
+    grande = SITE["pedido_grande"]
+    grande_titulo = grande["titulo"].replace("{kg}", str(grande["acima_de_kg"]))
+    novelos_titulo = grande["titulo_novelos"].replace("{novelos}", str(grande["acima_de_novelos"]))
     return f"""<footer class="footer">
   <div class="wrap footer__marca"><a href="{ctx.rel('/')}" class="logo logo--rodape"><img src="{ctx.asset('marca/logo-completo-claro.png')}" alt="Nouvellando® by Claudia Gerth" width="600" height="451" loading="lazy"></a></div>
   <div class="wrap footer__grid">
@@ -1494,7 +1497,9 @@ def rodape(ctx):
     <div class="drawer__items" data-carrinho-itens></div>
     <div class="drawer__foot">
       <div class="row"><span>Subtotal <small>(sem frete)</small></span><b data-carrinho-total>R$ 0,00</b></div>
-      <small>O frete é calculado na finalização do pedido pelo WhatsApp, junto com o pagamento.</small>
+      <div class="pedido-grande" data-pedido-grande="{int(grande['acima_de_kg'] * 1000)}" role="status" hidden><b>{esc(grande_titulo)}</b>{esc(grande['texto'])}</div>
+      <div class="pedido-grande" data-muitos-novelos="{grande['acima_de_novelos']}" role="status" hidden><b>{esc(novelos_titulo)}</b>{esc(grande['texto_novelos'])}</div>
+      <small data-frete-padrao>O frete é calculado na finalização do pedido pelo WhatsApp, junto com o pagamento.</small>
       <a class="btn btn--wa btn--block" data-finalizar href="{esc(SITE['whatsapp'])}" target="_blank" rel="noopener">Finalizar pedido pelo WhatsApp</a>
     </div>
   </aside>

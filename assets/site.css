@@ -702,3 +702,8 @@ a.fio__foto:hover img{transform:scale(1.04)}
 .footer__marca{display:flex;justify-content:center;padding-bottom:var(--space-10);margin-bottom:var(--space-10);border-bottom:1px solid rgba(255,255,255,.1)}
 .footer__marca .logo--rodape{margin-bottom:0}
 .footer__grid>div:first-child p{margin-top:0}
+
+/* Carrinho: aviso de pedido grande (site.json > pedido_grande) */
+.pedido-grande{background:var(--color-brand-soft);border-left:4px solid var(--color-accent);border-radius:var(--radius-sm);padding:var(--space-3) var(--space-4);font-size:var(--text-sm);line-height:1.5}
+.pedido-grande[hidden],[data-frete-padrao][hidden]{display:none}
+.pedido-grande b{display:block;color:var(--color-brand)}

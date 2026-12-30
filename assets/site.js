@@ -119,22 +119,38 @@
   try { carrinho = JSON.parse(localStorage.getItem('nv-carrinho')) || []; } catch (e) {}
   function salva() { try { localStorage.setItem('nv-carrinho', JSON.stringify(carrinho)); } catch (e) {} }
   function descricao(i) { return [i.cor, i.cabos, i.brilho, i.m + ' m'].filter(Boolean).join(' · '); }
+  // Pedido grande (site.json > pedido_grande): acima do peso, frete e prazo de produção só pelo WhatsApp;
+  // com muitos novelos, sem passar do peso, só avisa do prazo de produção
+  var avisoGrande = $('[data-pedido-grande]'), avisoNovelos = $('[data-muitos-novelos]');
+  var LIMITE = avisoGrande ? +avisoGrande.dataset.pedidoGrande : 5000;
+  var LIMITE_NOVELOS = avisoNovelos ? +avisoNovelos.dataset.muitosNovelos : 10;
+  function quantidade(itens) { return itens.reduce(function (s, i) { return s + i.q; }, 0); }
+  // Peso em gramas. Alguns Bouclé não têm o peso na página: usa o TEX deles (280 g a cada 1.000 m)
+  function peso(itens) { return itens.reduce(function (s, i) { return s + (i.g || i.m * 0.28) * i.q; }, 0); }
   function mensagem(itens) {
     var linhas = itens.map(function (i) {
       return '• ' + i.q + 'x ' + i.nome + ' — ' + descricao(i) + ' — ' + brl(i.preco * i.q);
     });
     var total = itens.reduce(function (s, i) { return s + i.preco * i.q; }, 0);
+    var g = peso(itens);
     return 'Olá! Gostaria de fazer este pedido:\n\n' + linhas.join('\n') + '\n\nSubtotal dos novelos: ' + brl(total) +
-           '\nFrete: a calcular (me informe o valor, por favor)';
+           (g > LIMITE
+             ? '\nPeso aproximado: ' + (g / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 2 }) + ' kg' +
+               '\nFrete e prazo de produção: a combinar (me informe, por favor)'
+             : '\nFrete: a calcular (me informe o valor, por favor)' +
+               (quantidade(itens) > LIMITE_NOVELOS ? '\nPrazo de produção: a confirmar (me informe, por favor)' : ''));
   }
   function desenhaCarrinho() {
-    var n = carrinho.reduce(function (s, i) { return s + i.q; }, 0);
+    var n = quantidade(carrinho);
     var total = carrinho.reduce(function (s, i) { return s + i.preco * i.q; }, 0);
     $$('[data-contador]').forEach(function (b) { b.textContent = n; b.hidden = !n; });
     var lista = $('[data-carrinho-itens]'); if (!lista) return;
     $('[data-carrinho-total]').textContent = brl(total);
     $('[data-finalizar]').href = WA + '&text=' + encodeURIComponent(mensagem(carrinho));
     $('[data-finalizar]').classList.toggle('is-disabled', !carrinho.length);
+    var grande = peso(carrinho) > LIMITE, padrao = $('[data-frete-padrao]');
+    if (avisoGrande) { avisoGrande.hidden = !grande; if (padrao) padrao.hidden = grande; }
+    if (avisoNovelos) avisoNovelos.hidden = grande || n <= LIMITE_NOVELOS;
     lista.innerHTML = carrinho.length ? carrinho.map(function (i, k) {
       return '<div class="item"><a class="item__img" href="' + url(i.url) + '"><img src="' + foto(i.img) + '" alt=""></a>' +
         '<div><b><a href="' + url(i.url) + '">' + i.nome + '</a></b><small>' + descricao(i) + '</small>' +

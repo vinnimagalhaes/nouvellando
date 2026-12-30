@@ -17,6 +17,15 @@
   "texto": "Os pedidos serão retomados em 01/12 e enviados a partir de 18/12."
  },
  "whatsapp": "https://api.whatsapp.com/send?phone=%2B5516988081463",
+ "pedido_grande": {
+  "_sobre": "Avisos no carrinho. Acima de acima_de_kg (soma do peso dos novelos): frete e prazo de produção só pelo WhatsApp. Com mais de acima_de_novelos (soma das quantidades), sem passar do peso: só avisa do prazo de produção. Nos títulos, {kg} e {novelos} viram esses números.",
+  "acima_de_kg": 5,
+  "titulo": "Seu pedido passou de {kg} kg",
+  "texto": "Consulte o valor do frete com a gente pelo WhatsApp. Como nossos novelos são feitos artesanalmente, o prazo de produção também pode passar dos 7 a 15 dias de costume.",
+  "acima_de_novelos": 10,
+  "titulo_novelos": "Seu pedido tem mais de {novelos} novelos",
+  "texto_novelos": "Como eles são feitos artesanalmente, o prazo de produção pode passar dos 7 a 15 dias de costume."
+ },
  "menu": [
   {"texto": "Home", "link": "/"},
   {"texto": "Nossos fios", "link": "/fios-nouvellando/",
