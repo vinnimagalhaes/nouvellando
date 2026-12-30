@@ -41,6 +41,8 @@ A lista completa fica em `migracao/redirecionamentos-produtos.csv`; no servidor 
 
 **Página de produto (loja):** as tabelas de preço viram opções (cor, cabos, com ou sem brilho, metragem). Preço e peso saem das próprias tabelas da página, então mudar um preço continua sendo editar a tabela no JSON do produto. O carrinho fica guardado no navegador e o pedido é finalizado pelo WhatsApp, com a mensagem já preenchida.
 
+**Cor do brilho:** nos novelos com a escolha Sem/Com brilho (Fio Original), a opção "Com brilho" abre os quadradinhos com as cores de `conteudo/brilhos.json`; a cor escolhida vai no carrinho e na mensagem do WhatsApp. Para tirar uma cor do site, apague a linha dela nesse arquivo; para acrescentar, ponha a linha e as duas fotos em `assets/brilhos/` (`cor.jpg`, 144 x 144, e `cor-fio.jpg`, 960 x 240). Se a legenda da foto do novelo disser qual é o brilho ("novelo com brilho prateado"), a página mostra qual é e já deixa essa cor marcada. O `gerar.py` avisa no fim quando a foto tem brilho (L no número) e a legenda não diz a cor.
+
 Também mantidos iguais ao site atual: título da aba (`<title>`), meta description, títulos (H1, H2…) e o que aparece só no computador ou só no celular.
 
 ## Editar um texto

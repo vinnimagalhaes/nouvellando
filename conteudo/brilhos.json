@@ -1,0 +1,20 @@
+{
+  "_sobre": "Cores do brilho (lurex) que a cliente escolhe nos novelos com a opção Com brilho, na ordem em que aparecem na página. Para tirar uma cor do site, apague a linha dela. 'foto': assets/brilhos/<foto>.jpg (quadradinho) e assets/brilhos/<foto>-fio.jpg (fio de perto). 'legendas': como as legendas das fotos dos novelos chamam essa cor; é assim que a página sabe qual brilho está na foto.",
+  "cores": [
+    {"nome": "Dourado", "foto": "dourado", "legendas": ["dourado"]},
+    {"nome": "Ouro", "foto": "ouro", "legendas": ["ouro"]},
+    {"nome": "Prata", "foto": "prata", "legendas": ["prata", "prateado"]},
+    {"nome": "Cobre", "foto": "cobre", "legendas": ["cobre", "acobreado"]},
+    {"nome": "Rose Antigo", "foto": "rose-antigo", "legendas": ["rose antigo", "rosa"]},
+    {"nome": "Pink", "foto": "pink", "legendas": ["pink"]},
+    {"nome": "Vermelho", "foto": "vermelho", "legendas": ["vermelho"]},
+    {"nome": "Roxo", "foto": "roxo", "legendas": ["roxo"]},
+    {"nome": "Azul", "foto": "azul", "legendas": ["azul"]},
+    {"nome": "Turquesa", "foto": "turquesa", "legendas": ["turquesa"]},
+    {"nome": "Tiffany", "foto": "tiffany", "legendas": ["tiffany"]},
+    {"nome": "Verde", "foto": "verde", "legendas": ["verde"]},
+    {"nome": "Marrom", "foto": "marrom", "legendas": ["marrom"]},
+    {"nome": "Preto", "foto": "preto", "legendas": ["preto"]},
+    {"nome": "Furtacor", "foto": "furtacor", "legendas": ["furtacor", "furta-cor"]}
+  ]
+}

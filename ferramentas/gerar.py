@@ -47,6 +47,11 @@ _cores = CONTEUDO / "cores.json"
 CORES = json.loads(_cores.read_text(encoding="utf-8")) if _cores.exists() else {"cores": [], "novelos": {}}
 SEM_COR = set()  # novelos que ainda não estão em conteudo/cores.json (avisado no fim)
 
+# Cores do brilho (lurex) que a cliente escolhe nos novelos com a opção "Com brilho".
+_brilhos = CONTEUDO / "brilhos.json"
+BRILHOS = json.loads(_brilhos.read_text(encoding="utf-8"))["cores"] if _brilhos.exists() else []
+FOTO_SEM_COR_DE_BRILHO = []  # fotos com brilho cuja legenda não diz a cor (avisado no fim)
+
 # Prefixo do endereço antigo do produto -> página da linha
 PREFIXOS = {
     "original": "fio-original", "twinkle": "fio-twinkle", "stardust": "fio-stardust",
@@ -698,6 +703,13 @@ def ficha_produto(blocos, d, ctx):
     return out
 
 
+def brilho_da_foto(legenda):
+    """Cor do brilho que está na foto, pela legenda: "(foto: novelo com brilho prateado)" -> "Prata"."""
+    m = re.search(r"\b(?:brilho|lurex)\s+([^()|]+)", legenda, re.I)
+    cor = m.group(1).strip().lower() if m else ""
+    return next((b["nome"] for b in BRILHOS if cor in b["legendas"]), "")
+
+
 def corpo_produto(p, ctx, trilha, d):
     """Página de produto com cara de loja: cor, cabos, brilho, metragem, quantidade e carrinho."""
     fl = list(folhas(p["blocos"]))
@@ -743,6 +755,22 @@ def corpo_produto(p, ctx, trilha, d):
     cabos = list(dict.fromkeys(v["cabos"] for v in d["variacoes"]))
     brilhos = list(dict.fromkeys(v["brilho"] for v in d["variacoes"] if v["brilho"]))
     opcoes = cores_html + grupo_opcoes("Cabos", "cabos", cabos) + grupo_opcoes("Acabamento", "brilho", brilhos)
+
+    # Quadradinhos com a cor do brilho: só em quem tem a escolha com/sem, e só aparecem com "Com brilho"
+    cores_js = [{"nome": c["nome"], "img": img_url(c["src"], 200)} for c in d["cores"]]
+    if BRILHOS and len(brilhos) > 1:
+        quadradinhos = "".join(
+            f'<button type="button" class="brilho" data-cor-brilho="{esc(b["nome"])}" aria-pressed="false" aria-label="{esc(b["nome"])}" title="{esc(b["nome"])}">'
+            f'<img src="{ctx.asset("brilhos/" + b["foto"] + ".jpg")}" alt="" width="48" height="48" loading="lazy" decoding="async"></button>'
+            for b in BRILHOS)
+        opcoes += (f'<div class="opcao" data-cores-brilho hidden><span class="vlabel">Cor do brilho: <b data-rotulo="cor-brilho" aria-live="polite">escolha uma cor</b></span>'
+                   f'<div class="brilhos">{quadradinhos}</div>'
+                   f'<figure class="brilho-fio" hidden><img alt=""><figcaption></figcaption></figure></div>')
+        for c, cor in zip(d["cores"], cores_js):
+            if brilho_da_foto(c["legenda"]):
+                cor["brilho"] = brilho_da_foto(c["legenda"])
+            elif re.search(r"brilho|lurex", c["legenda"], re.I) or re.search(r"\b\d+[A-Z]*L[A-Z]*\b", c["legenda"]):
+                FOTO_SEM_COR_DE_BRILHO.append(f'{d["caminho"]} ({c["legenda"]})')
     if f0:
         metragens = "".join(f'<option value="{f["m"]}">{f["m"]} m</option>' for f in v0["faixas"])
         unica = len(v0["faixas"]) == 1
@@ -764,8 +792,7 @@ def corpo_produto(p, ctx, trilha, d):
         info = (f'<details class="pdp__detalhes" open><summary>Informações do produto</summary>'
                 f'<div class="pilha">{r_blocos(resto, ctx)}</div></details>') if resto else ""
     dados_js = {"nome": d["nome"], "url": d["caminho"], "linha": d["linha_nome"],
-                "cores": [{"nome": c["nome"], "img": img_url(c["src"], 200)} for c in d["cores"]],
-                "variacoes": d["variacoes"]}
+                "cores": cores_js, "variacoes": d["variacoes"]}
     return f"""<div class="wrap pdp-wrap">{migalhas(trilha, ctx)}
 <div class="pdp loja" data-produto>
   <div class="pdp__media galeria">{fotos}</div>
@@ -1788,6 +1815,10 @@ def main():
     if SEM_COR:
         print(f"Atenção: {len(SEM_COR)} novelo(s) sem cores em conteudo/cores.json (ficam fora do filtro de cores):")
         for c in sorted(SEM_COR):
+            print("  " + c)
+    if FOTO_SEM_COR_DE_BRILHO:
+        print(f"Atenção: {len(FOTO_SEM_COR_DE_BRILHO)} foto(s) com brilho sem a cor na legenda (ver conteudo/brilhos.json):")
+        for c in FOTO_SEM_COR_DE_BRILHO:
             print("  " + c)
     if FOTOS_FALTANDO:
         print(f"Atenção: {len(FOTOS_FALTANDO)} foto(s) ainda vêm do WordPress (não estão em conteudo/fotos.json):")

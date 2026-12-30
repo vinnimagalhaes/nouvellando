@@ -278,6 +278,16 @@ a.carrossel__img:hover img{transform:scale(1.04)}
 .swatch{width:56px;height:56px;border-radius:50%;overflow:hidden;padding:0;border:3px solid var(--color-bg);box-shadow:0 0 0 1.5px var(--color-line);transition:var(--dur-fast)}
 .swatch img{width:100%;height:100%;object-fit:cover}
 .swatch.on{box-shadow:0 0 0 2px var(--color-brand)}
+/* Cor do brilho: quadradinhos (as bolinhas são a cor do novelo) e o fio escolhido de perto */
+.brilhos{display:flex;gap:8px;flex-wrap:wrap}
+.brilho{width:48px;height:48px;padding:0;border-radius:11px;transition:var(--dur-fast)}
+.brilho img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.brilho.on{box-shadow:0 0 0 2px var(--color-bg),0 0 0 4px var(--color-brand)}
+.brilho:focus-visible{outline:3px solid rgba(92,70,40,.35);outline-offset:4px}
+.brilho-fio{position:relative;height:92px;margin:var(--space-3) 0 0;border-radius:var(--radius-md);overflow:hidden;background:var(--color-tint)}
+.brilho-fio img{display:block;width:100%;height:100%;object-fit:cover}
+.brilho-fio figcaption{position:absolute;left:10px;bottom:10px;padding:4px 11px;border-radius:var(--radius-pill);background:rgba(30,22,14,.72);color:#fff;font-size:var(--text-xs)}
+.opcao--falta .vlabel b{color:var(--color-danger);font-weight:var(--weight-semibold)}
 .metragem{width:100%;max-width:240px}
 .seletor{position:relative;width:100%;max-width:240px}
 .seletor .metragem{display:none}

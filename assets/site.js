@@ -118,7 +118,9 @@
   var carrinho = [];
   try { carrinho = JSON.parse(localStorage.getItem('nv-carrinho')) || []; } catch (e) {}
   function salva() { try { localStorage.setItem('nv-carrinho', JSON.stringify(carrinho)); } catch (e) {} }
-  function descricao(i) { return [i.cor, i.cabos, i.brilho, i.m + ' m'].filter(Boolean).join(' · '); }
+  function descricao(i) {
+    return [i.cor, i.cabos, i.corBrilho ? i.brilho + ': ' + i.corBrilho : i.brilho, i.m + '\u00a0m'].filter(Boolean).join(' · ');
+  }
   function mensagem(itens) {
     var linhas = itens.map(function (i) {
       return '• ' + i.q + 'x ' + i.nome + ' — ' + descricao(i) + ' — ' + brl(i.preco * i.q);
@@ -165,10 +167,11 @@
   var dadosEl = $('#produto-dados');
   if (pdp && dadosEl) {
     var P = JSON.parse(dadosEl.textContent);
-    var sel = { cor: 0, cabos: null, brilho: null, m: null, q: 1 };
+    var sel = { cor: 0, cabos: null, brilho: null, corBrilho: '', m: null, q: 1 };
     var v0 = P.variacoes[0];
     if (v0) { sel.cabos = v0.cabos; sel.brilho = v0.brilho; sel.m = v0.faixas[0].m; }
     var selectM = $('.metragem', pdp);
+    var caixaBrilho = $('[data-cores-brilho]', pdp);
 
     // Lista de metragens própria (a do celular ocupa a tela toda no iPhone):
     // botão com a metragem escolhida e uma lista curta com rolagem.
@@ -243,6 +246,35 @@
     function faixa(v) {
       return v.faixas.filter(function (f) { return f.m === sel.m; })[0] || v.faixas[0];
     }
+    // Cor do brilho: a que a cliente escolheu ou, enquanto ela não escolhe, a que está na foto
+    function brilhoDaFoto() { return (P.cores[sel.cor] || {}).brilho || ''; }
+    function corBrilho(v) { return caixaBrilho && v.brilho === 'Com brilho' ? sel.corBrilho || brilhoDaFoto() : ''; }
+    function pintaBrilhos(v) {
+      if (!caixaBrilho) return;
+      caixaBrilho.hidden = v.brilho !== 'Com brilho';
+      var cor = corBrilho(v), daFoto = brilhoDaFoto(), fio = $('.brilho-fio', caixaBrilho), escolhido = null;
+      $$('[data-cor-brilho]', caixaBrilho).forEach(function (b) {
+        var on = b.dataset.corBrilho === cor;
+        if (on) escolhido = b;
+        b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
+      });
+      $('[data-rotulo="cor-brilho"]', caixaBrilho).textContent = !cor ? 'escolha uma cor' :
+        cor + (cor === daFoto ? ' (o da foto)' : daFoto ? ' (na foto: ' + daFoto + ')' : '');
+      if (cor) caixaBrilho.classList.remove('opcao--falta');
+      fio.hidden = !escolhido;
+      if (escolhido) {
+        $('img', fio).src = $('img', escolhido).src.replace(/\.jpg$/, '-fio.jpg');
+        $('figcaption', fio).textContent = 'O fio de perto: ' + cor.toLowerCase();
+      }
+    }
+    // Com brilho e sem a cor: leva até os quadradinhos em vez de seguir com o pedido incompleto
+    function faltaCorBrilho() {
+      if (!caixaBrilho || caixaBrilho.hidden || corBrilho(variacao())) return false;
+      caixaBrilho.classList.add('opcao--falta');
+      caixaBrilho.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      toast('Escolha a cor do brilho');
+      return true;
+    }
     function pinta() {
       var v = variacao(); if (!v) return;
       // Metragens disponíveis nesta variação
@@ -262,6 +294,7 @@
         var on = b.dataset.brilho === sel.brilho; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
         b.disabled = !P.variacoes.some(function (x) { return x.cabos === sel.cabos && x.brilho === b.dataset.brilho; });
       });
+      pintaBrilhos(v);
       // Ficha técnica: só os dados dos cabos e do acabamento escolhidos
       var ficha = $('[data-ficha]', pdp);
       if (ficha) {
@@ -286,7 +319,7 @@
     function item() {
       var v = variacao(), fx = faixa(v), c = P.cores[sel.cor] || { nome: P.nome, img: '' };
       return { url: P.url, nome: P.nome, cor: P.cores.length > 1 ? c.nome : '', img: c.img,
-               cabos: v.cabos, brilho: v.brilho, m: fx.m, g: fx.g, preco: fx.preco, q: sel.q };
+               cabos: v.cabos, brilho: v.brilho, corBrilho: corBrilho(v), m: fx.m, g: fx.g, preco: fx.preco, q: sel.q };
     }
     pdp.addEventListener('click', function (e) {
       var b;
@@ -297,10 +330,13 @@
         return pinta();
       }
       if ((b = e.target.closest('[data-brilho]'))) { sel.brilho = b.dataset.brilho; return pinta(); }
+      if ((b = e.target.closest('[data-cor-brilho]'))) { sel.corBrilho = b.dataset.corBrilho; return pinta(); }
+      if (e.target.closest('[data-comprar-wa]') && faltaCorBrilho()) return e.preventDefault();
       if ((b = e.target.closest('[data-qtd]'))) { sel.q = Math.max(1, sel.q + +b.dataset.qtd); return pinta(); }
       if (e.target.closest('[data-adicionar]')) {
+        if (faltaCorBrilho()) return;
         var novo = item();
-        var chave = function (i) { return [i.url, i.cor, i.cabos, i.brilho, i.m].join('|'); };
+        var chave = function (i) { return [i.url, i.cor, i.cabos, i.brilho, i.corBrilho, i.m].join('|'); };
         var igual = carrinho.filter(function (i) { return chave(i) === chave(novo); })[0];
         if (igual) igual.q += novo.q; else carrinho.push(novo);
         salva(); desenhaCarrinho(); abreCarrinho();
